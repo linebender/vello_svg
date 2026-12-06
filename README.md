@@ -23,7 +23,7 @@ Render with the (optional) built-in [Vello](https://vello.dev) integration, or i
 
 | vello_svg  | vello | usvg | image |
 | ---------- | ----- | ---- | ----- |
-| main       | 0.12  | 0.48 | -     |
+| 0.12, main | 0.12  | 0.48 | -     |
 | 0.11       | 0.10  | 0.48 | -     |
 | 0.10       | 0.9   | 0.46 | 0.25  |
 | 0.9        | 0.7   | 0.46 | 0.25  |
