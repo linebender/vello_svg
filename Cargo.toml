@@ -74,7 +74,7 @@ clippy.wildcard_dependencies = "warn"
 
 [workspace.dependencies]
 # NOTE: Make sure to keep this in sync with the version badge in README.md
-vello = { version = "0.11.0", default-features = false }
+vello = { version = "0.12.0", default-features = false }
 kurbo = "0.13.1"
 peniko = "0.6.1"
 
