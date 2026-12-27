@@ -49,7 +49,7 @@ impl RenderSink for vello::Scene {
 /// Raster images are skipped. This will draw a red box over (some) other
 /// unsupported elements.
 pub fn render(svg: &str) -> Result<vello::Scene, Error> {
-    let tree = usvg::Tree::from_str(svg, &usvg::Options::default())?;
+    let tree = usvg::Tree::from_str(svg, &usvg::Options::default(), &usvg::Resolvers::default())?;
     Ok(render_tree(&tree))
 }
 

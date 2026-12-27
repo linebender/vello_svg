@@ -15,6 +15,15 @@ You can find its changes [documented below](#0120-2026-12-06).
 
 This release has an [MSRV][] of 1.89.
 
+### Added
+
+- Support for `mix-blend-mode: plus-lighter`. ([#97][] by [@RobertBrewitz])
+
+### Changed
+
+- **Breaking:** Updated usvg to 0.51.0. Because `usvg` is re-exported, code that builds a `usvg::Tree` must now pass `usvg::Resolvers` to the parsing functions, and fonts and image `href` resolvers are configured there instead of in `usvg::Options`. ([#97][] by [@RobertBrewitz])
+- Updated Vello to 0.12.1. ([#97][] by [@RobertBrewitz])
+
 ## [0.12.0][] (2026-12-06)
 
 This release has an [MSRV][] of 1.89.
@@ -190,6 +199,7 @@ This release has an [MSRV][] of 1.75.
 [@DasLixou]: https://github.com/DasLixou
 [@RobertBrewitz]: https://github.com/RobertBrewitz
 
+[#97]: https://github.com/linebender/vello_svg/pull/97
 [#88]: https://github.com/linebender/vello_svg/pull/88
 [#85]: https://github.com/linebender/vello_svg/pull/85
 [#63]: https://github.com/linebender/vello_svg/pull/63
