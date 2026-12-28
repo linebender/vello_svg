@@ -80,7 +80,7 @@ use kurbo::Affine;
 /// This will draw a red box over (some) unsupported elements.
 pub fn append(scene: &mut impl RenderSink, svg: &str) -> Result<(), Error> {
     let opt = usvg::Options::default();
-    let tree = usvg::Tree::from_str(svg, &opt)?;
+    let tree = usvg::Tree::from_str(svg, &opt, &usvg::Resolvers::default())?;
     append_tree(scene, &tree);
     Ok(())
 }
@@ -94,7 +94,7 @@ pub fn append_with<S: RenderSink, F: FnMut(&mut S, &usvg::Node)>(
     error_handler: &mut F,
 ) -> Result<(), Error> {
     let opt = usvg::Options::default();
-    let tree = usvg::Tree::from_str(svg, &opt)?;
+    let tree = usvg::Tree::from_str(svg, &opt, &usvg::Resolvers::default())?;
     append_tree_with(scene, &tree, error_handler);
     Ok(())
 }

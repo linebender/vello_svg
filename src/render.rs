@@ -3,7 +3,7 @@
 
 use crate::util;
 use kurbo::{Affine, Rect, Shape, Stroke};
-use peniko::{BlendMode, Brush, Fill, Mix};
+use peniko::{BlendMode, Brush, Compose, Fill, Mix};
 
 #[cfg(feature = "vello")]
 mod vello;
@@ -81,6 +81,7 @@ pub(crate) fn render_group<S: RenderSink, F: FnMut(&mut S, &usvg::Node, Affine)>
                     usvg::BlendMode::Saturation => Mix::Saturation.into(),
                     usvg::BlendMode::Color => Mix::Color.into(),
                     usvg::BlendMode::Luminosity => Mix::Luminosity.into(),
+                    usvg::BlendMode::PlusLighter => Compose::PlusLighter.into(),
                 };
 
                 match g
@@ -94,11 +95,12 @@ pub(crate) fn render_group<S: RenderSink, F: FnMut(&mut S, &usvg::Node, Affine)>
                     }
                     _ => {
                         // Use bounding box as the clip path.
-                        let bounding_box = g.layer_bounding_box();
-                        let rect = Rect::from_origin_size(
-                            (bounding_box.x(), bounding_box.y()),
-                            (bounding_box.width() as f64, bounding_box.height() as f64),
-                        );
+                        let rect = g.layer_bounding_box().map_or(Rect::ZERO, |bounding_box| {
+                            Rect::from_origin_size(
+                                (bounding_box.x(), bounding_box.y()),
+                                (bounding_box.width() as f64, bounding_box.height() as f64),
+                            )
+                        });
                         scene.push_layer(blend_mode, alpha, transform, &rect);
                     }
                 };

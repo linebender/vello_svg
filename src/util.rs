@@ -179,7 +179,9 @@ pub(crate) fn default_error_handler_with_transform(
     node: &usvg::Node,
     transform: Affine,
 ) {
-    let bb = node.bounding_box();
+    let Some(bb) = node.bounding_box() else {
+        return;
+    };
     let rect = Rect {
         x0: bb.left() as f64,
         y0: bb.top() as f64,
